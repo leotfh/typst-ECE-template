@@ -74,10 +74,15 @@ To use this template for a thesis, these are the relevant settings:
   language: "en", // "en" or "de"
   doc-type: "report", // "thesis" or "report" -> auto-selects the matching title page
   show-list-of: (),
+  show-report-instruments: true,
+  show-report-signatures: true,
 
   doc
 )
 ```
+
+Set `show-report-instruments` or `show-report-signatures` to `false` to omit the
+instrument device list or signature page from a lab report.
 
 ## References
 

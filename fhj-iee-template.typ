@@ -145,6 +145,8 @@
   report-instruments: none,
   report-signature: none,
   report-appendix: none,
+  show-report-instruments: true,
+  show-report-signatures: true,
   show-list-of: ("figures", "tables", "equations", "listings"), // which lists/outlines to show
   body,
 ) = {
@@ -567,35 +569,39 @@
   // ==========================================================
 
   if doc-type == "report" {
-    if language == "de" {
-      heading(outlined: false, numbering: none, "Geräteverzeichnis")
-    } else {
-      heading(outlined: false, numbering: none, "Instrument Device List")
-    }
-    include "chapters/report-specific/instrument_device_list.typ"
-
-    pagebreak()
-    if language == "de" {
-      heading(outlined: false, numbering: none, "Unterschriften")
-    } else {
-      heading(outlined: false, numbering: none, "Signatures")
+    if show-report-instruments {
+      if language == "de" {
+        heading(outlined: false, numbering: none, "Geräteverzeichnis")
+      } else {
+        heading(outlined: false, numbering: none, "Instrument Device List")
+      }
+      include "chapters/report-specific/instrument_device_list.typ"
     }
 
-    align(center, table(
-      columns: if author-list.len() == 1 { 1 } else { 2 },
-      stroke: 0pt,
-      align: center,
-      inset: (top: 10pt, bottom: 10pt),
-      ..author-list
-        .enumerate()
-        .map(((index, author)) => table.cell(align(center, stack(
-          dir: ttb,
-          spacing: 10pt,
-          image("assets/graphics/others/signature_" + str(index + 1) + ".png", height: 10mm),
-          line(length: if author-list.len() == 1 { 75% } else { 100% }, stroke: 0.5pt),
-          align(center, author),
-          [#meta.location, #date.display("[day]. [month repr:long] [year]")],
-        ))))
-    ))
+    if show-report-signatures {
+      pagebreak()
+      if language == "de" {
+        heading(outlined: false, numbering: none, "Unterschriften")
+      } else {
+        heading(outlined: false, numbering: none, "Signatures")
+      }
+
+      align(center, table(
+        columns: if author-list.len() == 1 { 1 } else { 2 },
+        stroke: 0pt,
+        align: center,
+        inset: (top: 10pt, bottom: 10pt),
+        ..author-list
+          .enumerate()
+          .map(((index, author)) => table.cell(align(center, stack(
+            dir: ttb,
+            spacing: 10pt,
+            image("assets/graphics/others/signature_" + str(index + 1) + ".png", height: 10mm),
+            line(length: if author-list.len() == 1 { 75% } else { 100% }, stroke: 0.5pt),
+            align(center, author),
+            [#meta.location, #date.display("[day]. [month repr:long] [year]")],
+          ))))
+      ))
+    }
   }
 }
